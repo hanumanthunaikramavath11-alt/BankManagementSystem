@@ -1,0 +1,49 @@
+Local verification (GNU C++ 14.2.0 / OpenSSL; Make build; Ubuntu-compatible POSIX environment)
+
+./build/bank_tests
+[PASS] decimal parsing and formatting
+[PASS] invalid decimal and overflow rejected
+[PASS] AVL sorted insertion, lookup and height
+[PASS] AVL rotations in mixed insertion order
+[PASS] registration and role authentication
+[PASS] registration validation
+[PASS] customer account ownership
+[PASS] employee provisioning and lookup
+[PASS] role separation
+[PASS] foreign bank session rejected
+[PASS] deposit and withdrawal exact balances
+[PASS] nonpositive and over-limit transactions
+[PASS] insufficient funds leave state unchanged
+[PASS] fund transfer conserves value and has one ledger record
+[PASS] invalid destinations, self-transfer, foreign origin
+[PASS] balance overflow rejected for deposits and transfers
+[PASS] LIFO transaction history and limit
+[PASS] freeze and unfreeze
+[PASS] frozen destination rejects incoming transfers
+[PASS] close only zero-balance accounts; irreversible
+[PASS] FIFO requests and customer privacy
+[PASS] invalid requests do not consume queue
+[PASS] snapshot round trip, history and queue reconstruction
+[PASS] snapshot contains salted hashes, not password strings
+[PASS] tampered balance rejected
+[PASS] truncated snapshot rejected
+[PASS] statistics reflect real workload
+27/27 tests passed
+bash tests/smoke.sh ./build/bank_app
+[PASS] CLI customer and employee workflow, database restart
+./build/bank_benchmark
+SYNTHETIC BANKING WORKLOAD (local simulation)
+Registered users: 121 (120 customers + 1 employee)
+Accounts: 600
+Transactions processed: 1800 (600 deposits, 600 transfers, 600 withdrawals)
+Service requests: 120 (60 pending)
+AVL BST height: 10
+Final aggregate balance: INR 594000.00
+Registration and authentication: 8786.55 ms
+In-memory account/transaction/request workload: 5.67 ms
+Snapshot save: 5.25 ms (includes invariant checks)
+Snapshot reload: 9.44 ms
+Snapshot bytes: 102303
+Balance conservation, history and persistence: PASS
+
+Note: CMake configuration and GitHub Actions are supplied but were not run locally because CMake is unavailable in this environment.

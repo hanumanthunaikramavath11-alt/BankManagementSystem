@@ -1,0 +1,9 @@
+/build/
+/data/
+*.db
+*.db.tmp
+*.o
+*.exe
+.DS_Store
+.vscode/
+.idea/
