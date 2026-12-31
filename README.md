@@ -1,5 +1,7 @@
 # Bank Management System
 
+[![C++ CI](https://github.com/hanumanthunaikramavath11-alt/BankManagementSystem/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/hanumanthunaikramavath11-alt/BankManagementSystem/actions/workflows/ci.yml)
+
 A C++17 command-line banking simulator built to demonstrate **object-oriented programming,
 data structures, authorization, transaction invariants, persistence and testing**.
 It uses INR as the display currency and entirely synthetic data. It does not connect
